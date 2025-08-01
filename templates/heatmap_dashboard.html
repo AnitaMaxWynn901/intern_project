@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Heatmap</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f4f4f4;
+        }
+        .zone {
+            display: inline-block;
+            width: 200px;
+            height: 200px;
+            border-radius: 100px;
+            margin: 50px;
+            line-height: 200px;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            transition: background-color 0.5s ease;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <h1>Live Heatmap Dashboard</h1>
+    <p id="timestamp">Timestamp: --</p>
+    <div>
+        <div id="zone1" class="zone">Zone 1</div>
+        <div id="zone2" class="zone">Zone 2</div>
+    </div>
+
+    <script>
+        function getColor(count) {
+            if (count >= 4) return "red";
+            if (count >= 2) return "orange";
+            if (count >= 1) return "yellow";
+            return "green";
+        }
+
+        function updateHeatmap() {
+            fetch('/heatmap-data')
+                .then(response => response.json())
+                .then(data => {
+                    const z1 = document.getElementById("zone1");
+                    const z2 = document.getElementById("zone2");
+                    const ts = document.getElementById("timestamp");
+                    z1.textContent = `Zone 1: ${data["Zone 1"]}`;
+                    z2.textContent = `Zone 2: ${data["Zone 2"]}`;
+                    z1.style.backgroundColor = getColor(data["Zone 1"]);
+                    z2.style.backgroundColor = getColor(data["Zone 2"]);
+                    ts.textContent = `Timestamp: ${data["timestamp"] || '--'}`;
+                });
+        }
+
+        setInterval(updateHeatmap, 3000);
+        updateHeatmap();
+    </script>
+</body>
+</html>

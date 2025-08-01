@@ -1,0 +1,45 @@
+[
+    {
+        "timestamp": "2025-07-22 14:13:25",
+        "equipmentName": "CCTV3",
+        "taskName": "Intrusion detection",
+        "image_path": "ai_box_images/intrusion_20250722_141320.jpg",
+        "detection_count": 3,
+        "detections": [
+            {
+                "x_center": 1252.90869140625,
+                "y_center": 863.422607421875,
+                "confidence": 0.9038953185081482
+            },
+            {
+                "x_center": 437.12908935546875,
+                "y_center": 907.4379272460938,
+                "confidence": 0.7998518943786621
+            },
+            {
+                "x_center": 1426.802001953125,
+                "y_center": 859.970947265625,
+                "confidence": 0.7533870935440063
+            }
+        ]
+    },
+    {
+        "timestamp": "2025-07-22 14:14:21",
+        "equipmentName": "CCTV3",
+        "taskName": "Intrusion detection",
+        "image_path": "ai_box_images/intrusion_20250722_141421.jpg",
+        "detection_count": 2,
+        "detections": [
+            {
+                "x_center": 1222.509765625,
+                "y_center": 868.3597412109375,
+                "confidence": 0.8280515074729919
+            },
+            {
+                "x_center": 542.6732788085938,
+                "y_center": 849.6265869140625,
+                "confidence": 0.7082810997962952
+            }
+        ]
+    }
+]
